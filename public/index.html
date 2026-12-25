@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Remote Desktop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="login-view">
+    <div class="container">
+      <h1>Remote Desktop</h1>
+      <p>Sign in to control your computer</p>
+      <a id="login-btn" class="btn btn-primary">Sign in with Google</a>
+    </div>
+  </div>
+  <div id="devices-view" style="display:none">
+    <div class="container">
+      <h2>Your Devices</h2>
+      <div id="device-list"></div>
+      <button id="refresh-btn" class="btn">Refresh</button>
+      <button id="logout-btn" class="btn btn-secondary">Sign Out</button>
+    </div>
+  </div>
+  <div id="remote-view" style="display:none">
+    <div id="toolbar">
+      <button id="disconnect-btn" class="toolbar-btn">Disconnect</button>
+      <span id="connection-status">Connecting...</span>
+      <button id="keyboard-btn" class="toolbar-btn">Keyboard</button>
+      <button id="fullscreen-btn" class="toolbar-btn">Fullscreen</button>
+    </div>
+    <div id="video-container">
+      <video id="remote-video" autoplay playsinline></video>
+    </div>
+    <div id="virtual-keyboard" style="display:none">
+      <input id="keyboard-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off">
+      <button id="keyboard-close" class="toolbar-btn">Close</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+  <script src="touch.js"></script>
+  <script src="keyboard.js"></script>
+</body>
+</html>
